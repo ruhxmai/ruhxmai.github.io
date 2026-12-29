@@ -1,0 +1,87 @@
+/* Lofi Office: сайт в стиле игры. Цвета — из OfficeGodot/scripts/UI.gd и MobileTheme.gd.
+   Шрифты системные: страница политики не ходит к чужим серверам. */
+:root {
+  --paper: #FFF6E6;
+  --card: #FFFBF2;
+  --lilac: #F1E6FF;
+  --lilac-strong: #B58AF2;
+  --ink: #3D2A4F;
+  --ink-soft: #665473;
+  --green: #B5E06B;
+  --teal: #80CBD2;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(circle, rgba(61, 42, 79, .07) 1.2px, transparent 1.4px) 0 0 / 14px 14px,
+    var(--paper);
+}
+
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: #6b3fb0; }
+a:focus-visible { outline: 3px solid var(--lilac-strong); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 56px; }
+
+/* шапка: сиреневая плашка с обводкой и жёсткой тенью, как карточки в игре */
+.head {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--lilac);
+  border: 3px solid var(--ink); border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 14px 18px; margin-bottom: 22px;
+}
+.head img { width: 72px; height: 72px; border-radius: 16px; border: 3px solid var(--ink); flex: none; }
+.head h1 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.head p { margin: 4px 0 0; color: var(--ink-soft); font-weight: 600; }
+.head a { text-decoration: none; }
+
+.card {
+  background: var(--card);
+  border: 3px solid var(--ink); border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 20px 22px; margin-bottom: 22px;
+  scroll-margin-top: 16px;
+}
+.card h2 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; }
+.card h3 { margin: 22px 0 4px; font-size: 18px; }
+.card p, .card ul { margin: 8px 0; }
+.card ul { padding-left: 22px; }
+.meta { color: var(--ink-soft); font-weight: 600; margin-top: 0; }
+code { background: var(--lilac); padding: 1px 6px; border-radius: 6px; font-size: .92em; overflow-wrap: anywhere; }
+
+/* переключатель языка */
+.langs { display: flex; gap: 10px; flex-wrap: wrap; margin: -6px 0 18px; }
+.chip {
+  display: inline-block; padding: 8px 16px; min-height: 40px;
+  background: var(--card); border: 3px solid var(--ink); border-radius: 999px;
+  font-weight: 700; text-decoration: none;
+}
+.chip:hover { background: var(--lilac); color: var(--ink); }
+
+.button {
+  display: inline-block; padding: 12px 22px; min-height: 48px;
+  background: var(--green); border: 3px solid var(--ink); border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 800; text-decoration: none;
+}
+.button.soft { background: var(--card); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+.foot { color: var(--ink-soft); font-size: 15px; text-align: center; margin-top: 8px; }
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .head { padding: 12px 14px; gap: 12px; }
+  .head img { width: 56px; height: 56px; }
+  .head h1 { font-size: 24px; }
+  .card { padding: 16px; }
+  .card h2 { font-size: 21px; }
+}
